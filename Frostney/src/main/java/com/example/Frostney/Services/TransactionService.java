@@ -51,9 +51,11 @@ public class TransactionService {
 		
 		if(req.getTransaction_type().equals("EXPENSE")) {
 			account.setBalance(account.getBalance() - req.getAmount());
+			
 		}else if(req.getTransaction_type().equals("INCOME")) {
 			account.setBalance(account.getBalance() + req.getAmount());
 		}
+		
 		
 		Transaction newTransc = new Transaction();
 		
