@@ -3,6 +3,7 @@
 
 @theme {
     --font-sigmar: "Sigmar", sans-serif;
+    --font-sansation: "Sansation", sans-serif;
 }
 
 @layer base {
@@ -57,4 +58,55 @@
     height: 100%;
     object-fit: cover;
     object-position: bottom;
+}
+
+.celestial-toggle {
+    width: clamp(85px, 12vw, 125px);
+    aspect-ratio: 2.5;
+    background: #07152f;
+}
+.celestial-background {
+    background: linear-gradient(110deg, #526F9A, #142F59 48%, #07152F);
+    transition: opacity .55s ease;
+}
+.celestial-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, #B9E3F2, #3989B9 48%, #164E80);
+    opacity: 0;
+    transition: opacity .55s ease;
+}
+.is-day .celestial-background::after { opacity: 1; }
+.celestial-disc {
+    height: 84%;
+    aspect-ratio: 1.1;
+    top: 8%;
+    left: 3%;
+    background: #091831;
+    transition: left .55s cubic-bezier(.22,.8,.25,1), background-color .55s ease, box-shadow .3s ease;
+}
+.is-day .celestial-disc {
+    left: 60%;
+    background: #B9E3F2;
+}
+.celestial-toggle:hover .celestial-disc {
+    box-shadow: 0 0 18px #a4dcff80;
+}
+.celestial-icon { animation: celestial-appear .4s ease both; }
+.celestial-snow { object-fit: cover; opacity: .8; }
+.flake-field {
+    transform: translateX(54%);
+    transition: transform .55s cubic-bezier(.22,.8,.25,1);
+}
+.is-day .flake-field { transform: translateX(0); }
+@keyframes celestial-appear {
+    from { opacity: 0; transform: scale(.8) rotate(-12deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .celestial-toggle *, .celestial-background::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }

@@ -1,32 +1,21 @@
-
-import { useState } from 'react';
-import home from '../assets/home.png';
+import { useState } from 'react'
+import home from '../assets/home.png'
+import ThemeToggle from './ThemeToggle'
 
 export default function Home() {
-    const [isNight, setIsNight] = useState(false);
+  const [isNight, setIsNight] = useState(true)
 
-    return (
-        <section
-            className={`home ${isNight ? "night" : "day"}`}
-        >
-            <div className="snow-landscape">
-                <img src={home} alt="Winter landscape" />
-            </div>
-
-            <div className='flex flex-row justify-end p-5'>
-                <button
-                    className="bg-black text-white py-2 px-4 rounded cursor-pointer "
-                    onClick={() => setIsNight(!isNight)}
-                >
-                    {isNight ? "Switch to Day" : "Switch to Night"}
-                </button>
-            </div>
-            
-
-            <div className=" mt-50 font-sigmar text-8xl flex align-center justify-center">
-                <h1>Frostney</h1>
-            </div>
-            
-        </section>
-    );
+  return (
+    <section className={`home ${isNight ? 'night' : 'day'}`}>
+      <div className="snow-landscape">
+        <img src={home} alt="Winter landscape" />
+      </div>
+      <div className="relative z-10 flex justify-end p-4 sm:p-6">
+        <ThemeToggle isNight={isNight} setIsNight={setIsNight} />
+      </div>
+      <div className="relative z-10 mt-24 flex justify-center font-sigmar text-5xl sm:text-8xl">
+        <h1>Frostney</h1>
+      </div>
+    </section>
+  )
 }
