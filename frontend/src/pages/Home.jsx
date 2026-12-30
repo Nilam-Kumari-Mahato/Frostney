@@ -27,9 +27,12 @@ export default function Home() {
         <p className="mt-4 text-lg sm:text-2xl font-sansation">Track your Expenses</p>
       </div>
 
-      <div className="flex items-center justify-center z-10 mt-8">
+      <div className="flex items-center justify-center z-10 mt-8 gap-5">
         <button className={`glass-button text-white font-bold py-2 px-4 rounded-full`}>
           Get Started
+        </button>
+        <button className={`glass-button text-white font-bold py-2 px-4 rounded-full`}>
+          Add Expenses
         </button>
       </div>
     </section>
