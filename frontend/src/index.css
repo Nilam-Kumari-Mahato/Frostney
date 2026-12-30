@@ -110,3 +110,40 @@
         transition-duration: .01ms !important;
     }
 }
+
+
+.home.day .glass-card {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 32px rgba(22, 78, 128, 0.12);
+}
+
+/* Night Mode */
+.home.night .glass-card {
+    background: rgba(9, 24, 49, 0.28);
+    border-color: rgba(185, 227, 242, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.glass-button {
+    background: rgba(247, 248, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(247, 248, 255, 0.3);
+    border-radius: 14px;
+
+    color: #F7F8FF;
+    padding: 12px 24px;
+
+    box-shadow: 0 4px 15px rgba(7, 21, 47, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+    background: rgba(247, 248, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(7, 21, 47, 0.2);
+    cursor: pointer;
+}

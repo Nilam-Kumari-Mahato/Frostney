@@ -22,9 +22,7 @@ export default function ThemeToggle({ isNight, setIsNight }) {
       <span className="celestial-background absolute inset-0" aria-hidden="true" />
       <img src={snowfall} alt="" className="celestial-snow absolute inset-0 h-full w-full pointer-events-none" />
       <span className="flake-field absolute inset-0 pointer-events-none" aria-hidden="true">
-        {flakes.map((flake, index) => (
-          <img key={index} src={snowflake} alt="" className="absolute h-auto" style={flake} />
-        ))}
+        <img src={snowflake} alt="" className="absolute top-2 h-10" />
       </span>
       <span className="celestial-disc absolute flex items-center justify-center rounded-full" aria-hidden="true">
         {isNight
