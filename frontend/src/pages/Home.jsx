@@ -28,10 +28,10 @@ export default function Home() {
       </div>
 
       <div className="flex items-center justify-center z-10 mt-8 gap-5">
-        <button className={`glass-button text-white font-bold py-2 px-4 rounded-full`}>
+        <button className={`glass-button text-white font-bold py-2 px-4 rounded-full font-sansation`}>
           Get Started
         </button>
-        <button className={`glass-button text-white font-bold py-2 px-4 rounded-full`}>
+        <button className={`glass-button text-white font-bold py-2 px-4 rounded-full font-sansation`}>
           Add Expenses
         </button>
       </div>
