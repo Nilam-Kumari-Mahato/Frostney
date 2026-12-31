@@ -51,6 +51,8 @@
     left: 0;
     width: 100%;
     height: 65%;
+    z-index: 0;
+    pointer-events: none;
 }
 
 .snow-landscape img {
@@ -112,14 +114,14 @@
 }
 
 
-.home.day .glass-card {
+.day .glass-card {
     background: rgba(255, 255, 255, 0.18);
     border-color: rgba(255, 255, 255, 0.35);
     box-shadow: 0 8px 32px rgba(22, 78, 128, 0.12);
 }
 
 /* Night Mode */
-.home.night .glass-card {
+.night .glass-card {
     background: rgba(9, 24, 49, 0.28);
     border-color: rgba(185, 227, 242, 0.18);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
@@ -146,4 +148,22 @@
     transform: translateY(-2px);
     box-shadow: 0 8px 22px rgba(7, 21, 47, 0.2);
     cursor: pointer;
+}
+
+.day {
+    background: linear-gradient(
+        180deg,
+        #164E80,
+        #3989B9 48%,
+        #B9E3F2
+    );
+}
+
+.night {
+    background: linear-gradient(
+        180deg,
+        #07152F,
+        #142F59 48%,
+        #526F9A
+    );
 }

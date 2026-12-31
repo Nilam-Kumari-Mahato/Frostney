@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { useNavigate } from "react-router-dom";
 import home from '../assets/home.png'
+import SignUp from './SignUp'
 import ThemeToggle from './ThemeToggle'
 
 export default function Home() {
   const [isNight, setIsNight] = useState(true)
+  const navigate = useNavigate();
 
   return (
     <section className={`home ${isNight ? 'night' : 'day'}`}>
@@ -14,7 +17,12 @@ export default function Home() {
         <div className="font-sansation text-m sm:text-sm flex flex-row items-center gap-2">
           <button className="text-offwhite transition cursor-pointer duration-300 hover:underline">Login</button>
           <span>/</span>
-          <button className="text-offwhite transition cursor-pointer duration-300 hover:underline">Sign Up</button>
+          <button
+          onClick={() => navigate("/signup")}
+           className="text-offwhite transition cursor-pointer duration-300 hover:underline"
+          >
+            Sign Up
+          </button>
         </div>
         <div>
           <ThemeToggle isNight={isNight} setIsNight={setIsNight} />
