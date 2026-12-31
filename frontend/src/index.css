@@ -122,9 +122,22 @@
 
 /* Night Mode */
 .night .glass-card {
-    background: rgba(9, 24, 49, 0.28);
-    border-color: rgba(185, 227, 242, 0.18);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.night .glass-card::before {
+    position: absolute;
+    inset: 0;
+     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(
+        135deg,
+        rgba(248, 251, 252, 0.351) 0%,
+        rgba(246, 243, 243, 0.223) 35%,
+        transparent 65%
+    );
+   
 }
 
 .glass-button {
