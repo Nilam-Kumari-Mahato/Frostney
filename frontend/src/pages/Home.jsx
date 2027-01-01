@@ -15,7 +15,11 @@ export default function Home() {
       </div>
       <div className='relative z-10 flex flex-row items-center justify-end gap-5 p-4 sm:p-6'>
         <div className="font-sansation text-m sm:text-sm flex flex-row items-center gap-2">
-          <button className="text-offwhite transition cursor-pointer duration-300 hover:underline">Login</button>
+          <button 
+          onClick={() => navigate("/LogIn")}
+          className="text-offwhite transition cursor-pointer duration-300 hover:underline">
+            Login
+          </button>
           <span>/</span>
           <button
           onClick={() => navigate("/signup")}
