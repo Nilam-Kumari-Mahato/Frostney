@@ -8,10 +8,36 @@ export default function SignUp(){
     const [isNight, setIsNight] = useState(true)
 
 
+    const handleSignup = async(e) => {
+        e.preventDefault();
+
+        try{
+            const res = await fetch('http://localhost:8082/api/auth/signup', {
+                method:'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username: userName, email, password })
+            })
+
+            const data = await res.text();
+
+            if(!res.ok){
+                throw new Error(data)
+            }
+
+            alert(data);
+        }catch(error){
+            console.error("Signup error:", error);
+            alert(error.message);
+        }
+    }
+
+
     return (
-        <section className={`home ${isNight ? 'night' : 'day'}`}>
+        <section className={`home ${isNight ? 'night' : 'day'}`} >
             <div className="snow-landscape">
-                <img src={home} alt="Winter landscape" />
+                <img src={home} alt="Winter landscape" className="w-full h-full object-cover blur-md scale-105"/>
             </div>
 
 
@@ -21,7 +47,9 @@ export default function SignUp(){
             </div>
 
             <div className={`${isNight? 'night' : 'day'} glass-card p-8 z-5 max-w-lg mx-auto mt-8 rounded-lg shadow-lg`}>
-                <form className='flex flex-col gap-4'>
+                <form 
+                onSubmit={handleSignup}
+                className='flex flex-col gap-4'>
                     <label className="font-sansation text-lg">Name</label>
                     <input 
                     type='text'
@@ -56,7 +84,10 @@ export default function SignUp(){
                     />
 
                     <div className='flex items-center justify-center'>
-                        <button type='submit' className={`${isNight? 'night' : 'day'} h-10 w-40  text-white rounded-md p-2 font-sansation font-bold } cursor-pointer transition duration-300 hover:scale-105`}>
+                        <button 
+                        type='submit' 
+                        className={`${isNight? 'night' : 'day'} h-10 w-40  text-white rounded-md p-2 font-sansation font-bold } cursor-pointer transition duration-300 hover:scale-105`}
+                        >
                             Sign Up
                         </button>
                     </div>
